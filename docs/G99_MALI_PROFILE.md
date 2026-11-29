@@ -49,4 +49,20 @@ The profile targets Helio G99 devices, but OEM firmware, Mali driver revisions, 
 
 ## Current implementation status
 
-This file records the agreed hardware target and engineering requirements. Runtime detection and UI integration still need to be implemented in the Android app source submodule.
+Implemented in the Android app source branch `g99-development`:
+
+- OpenGL renderer detection for Mali-G57.
+- SoC-family detection using MT6789 / Helio G99 build identifiers, with Android-version-safe access to `Build.SOC_MODEL`.
+- Combined Helio G99 + Mali-G57 profile identification.
+- ARM64 ABI capability detection.
+- Mali-safe graphics defaults that do not select Adreno Turnip on Arm Mali devices.
+- GitHub Actions workflow for an ARM64 Android debug APK build.
+
+Not yet validated:
+
+- Compilation of the current app revision (CI build is in progress / must pass).
+- Real-device detection on multiple OEM Helio G99 phones.
+- Vulkan device/driver identification beyond the current OpenGL renderer checks.
+- Game compatibility, frame pacing, thermals, and performance benchmarks.
+
+This profile does not replace the OEM Mali kernel driver and does not claim FPS gains.
